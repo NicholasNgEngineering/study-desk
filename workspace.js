@@ -1,11 +1,12 @@
 export const baseTerm = '2026-t3';
 export const nextTerm = '2027-t1';
+export const summerTerm = '2026-summer';
 export const statuses = ['Not started', 'In progress', 'Done', 'N/A'];
 export const courseCodePattern = /^[A-Z]{4}\d{4}$/;
 const baseCourses = ['CVEN3101', 'CVEN3202', 'ENGG2500'];
 
-export const isTermId = id => /^20\d{2}-t[1-3]$/.test(id);
-export const termLabel = id => 'Term ' + id.at(-1) + ', ' + id.slice(0, 4);
+export const isTermId = id => /^20\d{2}-(?:t[1-3]|summer)$/.test(id);
+export const termLabel = id => id.endsWith('-summer') ? 'Summer Term ' + id.slice(0, 4) : 'Term ' + id.at(-1) + ', ' + id.slice(0, 4);
 export const blankTerm = () => ({ version: 1, courses: [] });
 export const makeWorkspace = original => ({
   version: 2,

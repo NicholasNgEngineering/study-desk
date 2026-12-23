@@ -1,0 +1,106 @@
+/* Summer revision is scoped to its own dashboard and uses the existing Study Desk palette. */
+#summer-content{--summer-accent:#235e4b;--summer-soft:#edf5ee;--summer-text:#22352f;--summer-mute:#75817b;--summer-line:#e6eae5;min-width:0}
+#summer-content [hidden]{display:none!important}
+#summer-content h1,#summer-content h2,#summer-content h3,#summer-content h4{margin:0;letter-spacing:-.025em;line-height:1.2}
+#summer-content h2{font-size:26px}
+#summer-content h3{font-size:17px}
+#summer-content h4{font-size:13px}
+#summer-content p{margin:6px 0;color:var(--summer-mute)}
+#summer-content small{color:var(--summer-mute);font-size:11px;line-height:1.45}
+#summer-content .summer-heading{margin-bottom:22px}
+#summer-content .summer-subtitle{font-size:14px;margin-top:6px}
+#summer-content .summer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#summer-content .summer-button{font:inherit;text-decoration:none;color:var(--summer-text);border:1px solid var(--summer-line);border-radius:7px;padding:9px 14px;background:#fff;display:inline-flex;align-items:center;gap:8px}
+#summer-content .summer-button.primary{background:var(--summer-accent);color:#fff;border-color:var(--summer-accent);font-weight:600}
+#summer-content .summer-button:hover{background:#f2f5ef}
+#summer-content .summer-button.primary:hover{background:#1a4e3e}
+#summer-content .summer-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#summer-content .summer-stat{padding:18px;min-width:0;display:flex;flex-direction:column;gap:7px}
+#summer-content .summer-stat>span{font-size:12px;color:var(--summer-mute);font-weight:600}
+#summer-content .summer-stat>strong{font-size:27px;line-height:1.12;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#summer-content progress{display:block;width:100%;height:6px;border:0;appearance:none;background:#e9eee9;border-radius:10px;overflow:hidden;margin:6px 0}
+#summer-content progress::-webkit-progress-bar{background:#e9eee9;border-radius:10px}
+#summer-content progress::-webkit-progress-value{background:#729783;border-radius:10px}
+#summer-content progress::-moz-progress-bar{background:#729783;border-radius:10px}
+#summer-content .summer-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:26px;padding:24px;margin-bottom:16px;border-left:4px solid #729783}
+#summer-content .summer-hero h2{margin:8px 0}
+#summer-content .summer-hero p{max-width:560px}
+#summer-content .summer-hero .summer-actions{margin-top:18px}
+#summer-content .summer-today{border-left:1px solid var(--summer-line);padding-left:24px}
+#summer-content .summer-today>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0;font-size:13px}
+#summer-content .summer-today>div>span{color:var(--summer-mute)}
+#summer-content .summer-today>div>strong{font-variant-numeric:tabular-nums;text-align:right}
+#summer-content .summer-next{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-top:15px;text-align:left;gap:3px;background:var(--summer-soft);padding:12px}
+#summer-content .summer-next span{font-size:11px;color:var(--summer-mute)}
+#summer-content .summer-next strong{font-size:13px}
+#summer-content .summer-charts,#summer-content .summer-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+#summer-content .summer-chart,#summer-content .summer-form-card,#summer-content .summer-topics{padding:20px;min-width:0}
+#summer-content .summer-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+#summer-content .summer-section-head p{font-size:12px;margin-top:5px;line-height:1.5}
+#summer-content .summer-section-head button{font-size:12px;white-space:nowrap;padding:6px 10px}
+#summer-content .summer-days-chart{display:flex;gap:5px;align-items:flex-end;min-height:125px;width:100%;padding-top:15px}
+#summer-content .summer-day{display:flex;flex-direction:column;flex:1 1 0;min-width:0;align-items:center;gap:5px}
+#summer-content .summer-day-track{width:100%;height:100px;max-width:23px;display:flex;align-items:flex-end;background:#edf1ed;border-radius:5px 5px 2px 2px;overflow:hidden}
+#summer-content .summer-day-track i{display:block;width:100%;background:#729783;min-height:0;transition:height .2s}
+#summer-content .summer-day small{font-size:10px}
+#summer-content .summer-chart-legend{display:flex;justify-content:space-between;margin-top:11px;gap:8px;font-size:11px;color:var(--summer-mute)}
+#summer-content .summer-chart-legend i{display:inline-block;width:8px;height:8px;background:#729783;border-radius:2px;margin-right:3px}
+#summer-content .summer-score-chart{display:grid;gap:8px;padding:8px 0}
+#summer-content .summer-score-chart>div{display:grid;align-items:center;grid-template-columns:50px 1fr 45px;gap:10px;font-size:11px}
+#summer-content .summer-score-track{background:#edf1ed;height:14px;border-radius:3px;overflow:hidden}
+#summer-content .summer-score-track i{height:100%;display:block;background:#729783}
+#summer-content .summer-score-chart strong{text-align:right;font-variant-numeric:tabular-nums}
+#summer-content .summer-empty{border:1px dashed #dbe2db;padding:14px;border-radius:8px;text-align:center;font-size:12px;color:var(--summer-mute);margin:8px 0}
+#summer-content .summer-topics{margin-bottom:16px}
+#summer-content .summer-table-scroll{overflow:auto}
+#summer-content .summer-table{border-collapse:collapse;width:100%;font-size:12px;min-width:700px}
+#summer-content .summer-table th{font-weight:600;color:var(--summer-mute);text-align:left;padding:9px 10px 10px;white-space:nowrap;border-bottom:1px solid var(--summer-line)}
+#summer-content .summer-table td{padding:13px 10px;vertical-align:middle;border-bottom:1px solid #eef1ed}
+#summer-content .summer-table tr:last-child td{border-bottom:0}
+#summer-content .summer-table td:first-child{min-width:160px}
+#summer-content .summer-table td:first-child small,#summer-content .summer-table td:nth-child(2) small{display:block;margin:4px 0}
+#summer-content .summer-table td:nth-child(2){min-width:108px}
+#summer-content .summer-table td:last-child a{white-space:nowrap;font-weight:600;text-decoration:none;color:var(--summer-accent)}
+#summer-content .summer-evidence{display:grid;grid-template-columns:repeat(2,minmax(115px,1fr));gap:7px 12px}
+#summer-content .summer-evidence label,#summer-content .summer-readiness label{display:flex;align-items:flex-start;gap:6px;line-height:1.4;font-size:11px;cursor:pointer}
+#summer-content input[type=checkbox]{accent-color:var(--summer-accent);width:15px;height:15px;margin:0;flex:0 0 15px}
+#summer-content .summer-pill{display:inline-block;font-size:11px;font-weight:600;padding:4px 7px;border-radius:5px;white-space:nowrap;background:#f0f1f0;color:#68746c}
+#summer-content .summer-pill.mastered{background:#e1f1e5;color:#226245}
+#summer-content .summer-pill.weak{background:#fae8e3;color:#973d2d}
+#summer-content .summer-pill.developing{background:#fff1d7;color:#845c23}
+#summer-content .summer-pill.strong{background:#e6eef5;color:#3e6880}
+#summer-content .summer-filter{display:flex;align-items:center;gap:7px;color:var(--summer-mute);white-space:nowrap;font-size:12px}
+#summer-content .summer-filter select,#summer-content .summer-form input,#summer-content .summer-form select,#summer-content .summer-form textarea{border:1px solid #dce3dc;background:white;border-radius:6px;padding:9px 10px;min-width:0;color:var(--summer-text);width:100%;font:inherit}
+#summer-content .summer-filter select{width:auto;font-size:12px;padding:6px 8px}
+#summer-content .summer-form{display:grid;gap:12px}
+#summer-content .summer-form label{display:grid;gap:5px;color:var(--summer-text);font-size:12px;font-weight:600;min-width:0}
+#summer-content .summer-form input,#summer-content .summer-form select,#summer-content .summer-form textarea{font-weight:400}
+#summer-content .summer-form textarea{resize:vertical}
+#summer-content .summer-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#summer-content .summer-form>.primary{justify-self:start}
+#summer-content .summer-history{margin-top:23px;padding-top:16px;border-top:1px solid var(--summer-line)}
+#summer-content .summer-history h4{margin-bottom:10px}
+#summer-content .summer-history .summer-section-head{align-items:center;margin-bottom:8px}
+#summer-content .summer-history .summer-section-head h4{margin:0}
+#summer-content .summer-history-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--summer-line);padding:10px 0}
+#summer-content .summer-history-row>div{min-width:0;flex:1;overflow-wrap:anywhere}
+#summer-content .summer-history-row small{display:block;margin-top:3px}
+#summer-content .summer-history-row button{padding:3px 8px;line-height:1}
+#summer-content .summer-mistake{padding:12px 0;border-bottom:1px solid var(--summer-line);overflow-wrap:anywhere}
+#summer-content .summer-mistake>strong{display:block;margin-top:8px;font-size:13px}
+#summer-content .summer-mistake-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#summer-content .summer-mistake p{font-size:12px}
+#summer-content .summer-mistake .summer-actions{margin:8px 0 0}
+#summer-content .summer-mistake button{font-size:11px;padding:5px 8px}
+#summer-content .summer-auto-miss{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:9px 0;border-bottom:1px solid var(--summer-line)}
+#summer-content .summer-auto-miss small{display:block}
+#summer-content .summer-auto-miss a{white-space:nowrap;color:var(--summer-accent)}
+#summer-content .summer-mock{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--summer-line)}
+#summer-content .summer-mock small{display:block}
+#summer-content .summer-readiness{display:grid;gap:10px;margin-top:16px}
+#summer-content .summer-readiness label{font-size:13px}
+#summer-content .summer-note{font-size:12px;margin-top:12px;line-height:1.6}
+#summer-content a:focus-visible,#summer-content button:focus-visible,#summer-content input:focus-visible,#summer-content select:focus-visible{outline:3px solid #92b9a1;outline-offset:2px}
+@media(max-width:1100px){#summer-content .summer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#summer-content .summer-charts{grid-template-columns:1fr}}
+@media(max-width:760px){#summer-content .summer-heading{align-items:flex-start;flex-direction:column;gap:14px}#summer-content .summer-hero,#summer-content .summer-two-col{grid-template-columns:1fr;gap:14px}#summer-content .summer-today{border-left:0;border-top:1px solid var(--summer-line);padding:14px 0 0}#summer-content .summer-stat{padding:12px}#summer-content .summer-stat>strong{font-size:23px}#summer-content .summer-hero,#summer-content .summer-chart,#summer-content .summer-form-card,#summer-content .summer-topics{padding:15px}#summer-content .summer-section-head{flex-wrap:wrap}#summer-content .summer-day-track{height:80px}#summer-content .summer-days-chart{min-height:100px;gap:3px}#summer-content .summer-day small{font-size:8px}}
+@media(max-width:350px){#summer-content .summer-stats,#summer-content .summer-form-row{grid-template-columns:1fr}}

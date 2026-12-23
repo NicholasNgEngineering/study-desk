@@ -235,7 +235,7 @@ function masteryLabel(review, solved) {
  return review || solved ? 'Learning' : 'New';
 }
 
-export function renderPractice(root, { state, course, week, starter, escape: esc, select, save, today }) {
+export function renderPractice(root, { state, course, week, starter, topicMode = false, escape: esc, select, save, today }) {
  const solved = new Set(Array.isArray(state.practice?.solved) ? state.practice.solved : []);
  const removed = new Set(Array.isArray(state.practice?.removed) ? state.practice.removed : []);
  const key = course && week ? course.code + '/' + week : '';
@@ -251,8 +251,8 @@ export function renderPractice(root, { state, course, week, starter, escape: esc
  const pickers = course ? `<div class="practice-pickers">
   <label class="field">Course <select data-practice-course>${state.courses.map(item =>
    `<option value="${esc(item.code)}" ${item.code === course.code ? 'selected' : ''}>${esc(item.code)} · ${esc(item.name)}</option>`).join('')}</select></label>
-  <label class="field">Week <select data-practice-week ${week ? '' : 'disabled'}>${practiceWeeks(course).map(number =>
-   `<option value="${number}" ${number === week ? 'selected' : ''}>Week ${number}</option>`).join('')}</select></label>
+  <label class="field">${topicMode ? 'Topic' : 'Week'} <select data-practice-week ${week ? '' : 'disabled'}>${practiceWeeks(course).map(number =>
+   `<option value="${number}" ${number === week ? 'selected' : ''}>${topicMode ? esc(course.weeks.find(w=>w.week===number)?.title||'Topic '+number) : 'Week '+number}</option>`).join('')}</select></label>
  </div>` : '';
  root.innerHTML = header + pickers + (key
   ? '<div class="practice-body"></div><dialog class="practice-import" aria-labelledby="practice-import-title"></dialog>'
@@ -325,6 +325,11 @@ export function renderPractice(root, { state, course, week, starter, escape: esc
   options.hidden = !question;
   activeId = question?.id;
   const mastered = questions.filter(({ id }) => reviews.get(id)?.successes === 3).length;
+  function firstAttemptLabel(){
+   const attempts=questions.map(q=>state.practice?.firstAttempts?.[q.id]).filter(a=>typeof a?.correct==='boolean');
+   const correct=attempts.filter(a=>a.correct).length;
+   return attempts.length ? correct+'/'+attempts.length+' first attempts correct ('+Math.round(1000*correct/attempts.length)/10+'%)' : 'First-attempt score: no attempts';
+  }
   body.innerHTML = `<div class="practice-status">
    <div class="practice-modes" aria-label="Question filter">
     <button type="button" data-review-mode="due" aria-pressed="${!showAll}">Due today (${due.length})</button>
@@ -332,6 +337,7 @@ export function renderPractice(root, { state, course, week, starter, escape: esc
    </div>
    ${questions.length ? `<div class="practice-progress"><strong>${mastered} of ${questions.length} mastered</strong>
     <progress aria-label="Questions mastered" max="${questions.length}" value="${mastered}"></progress></div>` : ''}
+   ${topicMode ? '<span data-first-attempt-score class="practice-progress">'+firstAttemptLabel()+'</span>' : ''}
    ${removedCount ? `<button type="button" class="practice-quiet" data-open-removed>Removed (${removedCount})</button>` : ''}
   </div>
   ${lastRemoved ? '<div class="practice-undo" role="status">Question removed. <button type="button" class="practice-quiet" data-undo-remove>Undo</button></div>' : ''}
@@ -409,6 +415,14 @@ export function renderPractice(root, { state, course, week, starter, escape: esc
    const allCorrect = correct === parts.length;
    const answered = results.every(result => result === 'correct' || result === 'incorrect');
    if (results.includes('incorrect')) missed = true;
+   if (topicMode && answered && !Object.hasOwn(state.practice?.firstAttempts ?? {}, question.id)) {
+    updatePractice({firstAttempts:{...state.practice?.firstAttempts,[question.id]:{
+     code:course.code,week,correct:allCorrect,date:today(),at:new Date().toISOString(),
+     topic:question.topic||'',prompt:question.prompt
+    }}});
+    const first=body.querySelector('[data-first-attempt-score]');
+    if(first) first.textContent=firstAttemptLabel();
+   }
    if (!multi && question.options) controls[0].setAttribute('aria-invalid', String(!allCorrect));
    partFeedback.forEach((message, index) => {
     const result = results[index];
