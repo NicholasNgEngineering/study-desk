@@ -166,7 +166,7 @@ export function renderSummer(root,{state,progress,escape:esc,today,save,notify})
  const visibleTopics=topics.filter(t=>focusFilter==='all'||(focusFilter==='weak'&&(t.tone==='weak'||t.tone==='developing'))||(focusFilter==='not-mastered'&&!t.mastered));
  const visibleMistakes=[...prep.mistakes].filter(m=>showPrevious||!m.resolved).sort((a,b)=>Number(!!a.resolved)-Number(!!b.resolved)||String(a.due).localeCompare(String(b.due)));
  root.innerHTML=`
- <header class="page-heading summer-heading"><div><div class="eyebrow"><span class="tiny-dot"></span> SUMMER TERM 2026 · CVEN3202</div><h1>Summertime</h1><p class="summer-subtitle">Soil Mechanics final exam preparation · ${target}% target</p></div>
+ <header class="page-heading summer-heading"><div><div class="eyebrow"><span class="tiny-dot"></span> SUMMER TERM 2026 · CVEN3202</div><h1>Summer Term</h1><p class="summer-subtitle">Soil Mechanics final exam preparation · ${target}% target</p></div>
  <div class="summer-actions"><button data-view="calendar">Study calendar</button><a class="primary summer-button" href="${practiceLink(next.id)}">Continue practice <span aria-hidden="true">›</span></a></div></header>
  <section class="summer-stats" aria-label="Exam prep overview">
  ${metric('Study time credited',durationLabel(credited),'/ '+durationLabel(planned)+' planned',planned?Math.round(100*credited/planned):0)}
