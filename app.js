@@ -1,6 +1,7 @@
-import { practiceQuestions, practiceWeeks, renderPractice } from './practice.js?v=inclined-gate-20261122';
+import { practiceQuestions, practiceWeeks, renderPractice } from './practice.js?v=summer-20261223';
 import { durationLabel, pendingStudyBlocks, readStudyProgress, saveStudyProgress, weeklyBlockProgress } from './study-progress.js?v=cven3101-modules-20261123';
-import { baseTerm, blankTerm, courseCodePattern, isTermId, makeWorkspace, nextTerm, statuses, termLabel, validTerm, validWorkspace } from './workspace.js';
+import { baseTerm, blankTerm, courseCodePattern, isTermId, makeWorkspace, nextTerm, summerTerm, statuses, termLabel, validTerm, validWorkspace } from './workspace.js?v=summer-20261223';
+import { createSummerTerm, renderSummer } from './summer.js?v=summer-20261223';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -123,6 +124,7 @@ const dayMillis = 86_400_000;
 const termStart = Date.parse('2026-09-14');
 const calendarRoot = $('#study-calendar');
 const practiceRoot = $('#practice-content');
+const summerRoot = $('#summer-content');
 const courseNav = $('#side-courses');
 const weeklyPanel = $('#weekly-panel');
 const taskPanels = { tasks: $('#tasks-panel'), deadlines: $('#deadlines-panel') };
@@ -210,6 +212,8 @@ else {
 }
 if (!workspace) workspace = makeWorkspace(await fetch('seed.json').then(response => response.json()));
 workspace.terms[nextTerm] ??= blankTerm();
+const addedSummer = !Object.hasOwn(workspace.terms, summerTerm);
+workspace.terms[summerTerm] ??= createSummerTerm();
 
 function save() {
  try {
@@ -220,6 +224,8 @@ function save() {
   toast('Browser could not save changes. Export a backup to keep them.');
  }
 }
+
+if (addedSummer) save();
 
 function toast(message) {
  const element = $('#toast');
@@ -375,7 +381,9 @@ function render() {
  const courseOpen = Object.hasOwn(courseSections, view);
  const calendarOpen = view === 'calendar';
  const overviewOpen = view === 'overview' || courseOpen;
- $('#overview-content').hidden = !overviewOpen;
+ const summerOpen = activeTerm === summerTerm && view === 'overview';
+ summerRoot.hidden = !summerOpen;
+ $('#overview-content').hidden = !overviewOpen || summerOpen;
  $('#course-area').hidden = !state.courses.length;
  $('#deadlines-content').hidden = view !== 'deadlines';
  calendarRoot.hidden = !calendarOpen;
@@ -387,9 +395,12 @@ function render() {
   if (active) button.setAttribute('aria-current', 'page');
   else button.removeAttribute('aria-current');
  }
- $('#crumb').textContent = courseOpen ? course : pageNames[view];
+ $('#crumb').textContent = courseOpen ? course : summerOpen ? 'Summertime' : pageNames[view];
  $('#active-term-label').textContent = 'UNSW · ' + termLabel(activeTerm);
- setMarkup($('#term-options'), Object.keys(workspace.terms).sort().reverse().map(id =>
+ setMarkup($('#term-options'), Object.keys(workspace.terms).sort((a,b) => {
+   const rank = id => Number(id.slice(0,4))*10 + (id.endsWith('-summer')?4:Number(id.at(-1)));
+   return rank(b)-rank(a);
+ }).map(id =>
   `<button type="button" data-term="${id}" ${id === activeTerm ? 'aria-current="true"' : ''}>
     ${termLabel(id)}${id === activeTerm ? '<span aria-hidden="true">✓</span>' : ''}
    </button>`).join(''));
@@ -407,9 +418,10 @@ function render() {
  $('#deadline-count').textContent = due;
  renderCourseNav();
 
- if (calendarOpen) showCalendar(tasks, date);
+ if (summerOpen) renderSummer(summerRoot, { state, progress: studyProgress, escape: esc, today, save, notify: toast });
+ else if (calendarOpen) showCalendar(tasks, date);
  else if (view === 'practice') renderPractice(practiceRoot, {
-  state, course: current(), week: practiceWeek, starter: activeTerm === baseTerm, escape: esc, save, today,
+  state, course: current(), week: practiceWeek, starter: activeTerm === baseTerm, topicMode: activeTerm === summerTerm, escape: esc, save, today,
   select: (code, week) => openView('practice', code, activeTerm, { week, keepPosition: true }),
  });
  else if (overviewOpen) {
@@ -419,7 +431,7 @@ function render() {
 }
 
 function sectionLink(code, section) {
- const label = section === 'weekly' && usesModules(code) ? 'Module checklist' : sectionLabels[section];
+ const label = section === 'weekly' && usesModules(code) ? 'Module checklist' : section === 'weekly' && activeTerm === summerTerm ? 'Topic checklist' : sectionLabels[section];
  return `<a href="${courseHash(code, section)}" data-jump-course="${code}" data-jump-section="${section}">${label}</a>`;
 }
 
@@ -530,7 +542,7 @@ function renderOverview(tasks, open, due, date) {
  $('#week-label').textContent = activeTerm !== baseTerm ? ''
   : week > 0 && week <= 11 ? '· WEEK ' + week : '· REVISION & EXAMS';
  setMarkup($('#stats'), `<div class="stat">
-   <div class="stat-label">${activeTerm === baseTerm ? 'Study checklist items finished' : 'Study weeks finished'}</div>
+   <div class="stat-label">${activeTerm === baseTerm ? 'Study checklist items finished' : activeTerm === summerTerm ? 'Topic study blocks finished' : 'Study weeks finished'}</div>
    <div class="stat-value">${weekSummary.done}<small>/ ${weekSummary.total}</small></div>
    <div class="mini-bar"><i style="width:${weekSummary.percent}%"></i></div>
   </div><div class="stat">
@@ -549,7 +561,7 @@ function renderOverview(tasks, open, due, date) {
      <span class="tab-code">${courseDot}${item.code}</span>
      <strong>${esc(item.name)}</strong>
     </div>
-    <div class="course-tile-progress"><span>${done}/${total} ${usesModules(item.code) ? 'modules' : 'weeks'}</span><span class="mini-bar"><i style="width:${percent}%"></i></span></div>
+    <div class="course-tile-progress"><span>${done}/${total} ${usesModules(item.code) ? 'modules' : activeTerm === summerTerm ? 'topics' : 'weeks'}</span><span class="mini-bar"><i style="width:${percent}%"></i></span></div>
     <span class="course-tile-arrow" aria-hidden="true">›</span>
    </a>`;
  }).join('') || '<div class="card empty">No courses added yet.</div>');
@@ -565,7 +577,7 @@ function renderCourseArea(section) {
  const changed = previousSection && (codeLabel.textContent !== selected.code || previousSection !== section);
  codeLabel.textContent = selected.code;
  $('#course-name').textContent = selected.name;
- $('#course-progress').innerHTML = `<strong>${percent}% complete</strong>${done} of ${total} ${usesModules(selected.code) ? 'modules' : 'study weeks'} finished`;
+ $('#course-progress').innerHTML = `<strong>${percent}% complete</strong>${done} of ${total} ${usesModules(selected.code) ? 'modules' : activeTerm === summerTerm ? 'topic study blocks' : 'study weeks'} finished`;
  setMarkup(tabs, Object.keys(courseSections).map(section => sectionLink(selected.code, section)).join(''));
  updateSectionLinks(tabs, section);
  for (const key of Object.keys(courseSections)) {
@@ -598,12 +610,12 @@ function renderWeeks() {
  const selected = current();
  const weekNumber = currentWeek();
  const modules = usesModules(selected.code);
- const label = modules ? 'Module' : 'Week';
+ const label = modules ? 'Module' : activeTerm === summerTerm ? 'Topic' : 'Week';
  const weeks = courseChecklist(selected).filter(week => weekFilter === 'all'
   || (weekFilter === 'done' && week.status === 'Done')
   || (weekFilter === 'outstanding' && isOpen(week)));
  setMarkup(weeklyPanel, `<div class="card">
-  <div class="card-head"><h3 id="weekly-title">${modules ? 'Module checklist' : 'Weekly checklist'}</h3>${filterMenu(weekFilter, 'weeks')}</div>
+  <div class="card-head"><h3 id="weekly-title">${modules ? 'Module checklist' : activeTerm === summerTerm ? 'Topic checklist' : 'Weekly checklist'}</h3>${filterMenu(weekFilter, 'weeks')}</div>
   <div class="table-scroll"><table>
    <thead><tr><th>${label}</th><th>Topics & notes</th><th>Status</th><th><span class="sr-only">Edit</span></th></tr></thead>
    <tbody>${weeks.map(week => `<tr class="${week.status === 'Done' ? 'done-row' : week.status === 'N/A' ? 'na-row' : ''}">
@@ -947,9 +959,10 @@ function showTermEditor() {
  const year = Math.max(Number(today().slice(0, 4)), Number(activeTerm.slice(0, 4)));
  showEditor('Add a term', `<div class="form-row">
   <label class="field">Year<input name="year" type="number" required min="2000" max="2099" value="${year}"></label>
-  <label class="field">Term<select name="number"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></label>
+  <label class="field">Term<select name="number"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option><option value="summer">Summer Term</option></select></label>
  </div>`, form => {
-  const id = form.get('year') + '-t' + form.get('number');
+  const number = form.get('number');
+  const id = form.get('year') + (number === 'summer' ? '-summer' : '-t' + number);
   if (!isTermId(id)) throw Error('Choose a year and term.');
   if (Object.hasOwn(workspace.terms, id)) throw Error('That term is already in your workspace.');
   workspace.terms[id] = blankTerm();
@@ -976,7 +989,7 @@ function showCourseEditor() {
 }
 
 function routeHash(nextView, nextCourse, term, week) {
- const prefix = term === baseTerm ? '' : 'term/' + term;
+ const prefix = term === baseTerm && nextView !== 'overview' ? '' : 'term/' + term;
  const destination = Object.hasOwn(courseSections, nextView)
   ? 'course/' + nextCourse.toLowerCase() + '/' + (nextView === 'weekly' && usesModules(nextCourse, term) ? 'modules' : courseSections[nextView])
   : nextView === 'calendar' ? 'study-calendar' : nextView === 'deadlines' ? 'deadlines'
@@ -991,7 +1004,7 @@ function courseHash(code, section = 'weekly') {
 
 function readRoute() {
  let path = location.hash.slice(1);
- let term = baseTerm;
+ let term = path ? baseTerm : summerTerm;
  if (path.startsWith('term/')) {
   const [, id, ...rest] = path.split('/');
   if (!Object.hasOwn(workspace.terms, id)) return { view: 'overview', term };
@@ -1156,6 +1169,7 @@ $('#backup-file').onchange = async event => {
    if (allTerms) workspace = backup;
    else workspace.terms[baseTerm] = backup;
    workspace.terms[nextTerm] ??= blankTerm();
+   workspace.terms[summerTerm] ??= createSummerTerm();
    setRoute('overview', undefined, allTerms && Object.hasOwn(workspace.terms, activeTerm) ? activeTerm : baseTerm);
   });
  } catch (error) { toast(error.message || 'Could not restore this file.'); }
