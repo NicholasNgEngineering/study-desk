@@ -395,7 +395,7 @@ function render() {
   if (active) button.setAttribute('aria-current', 'page');
   else button.removeAttribute('aria-current');
  }
- $('#crumb').textContent = courseOpen ? course : summerOpen ? 'Summertime' : pageNames[view];
+ $('#crumb').textContent = courseOpen ? course : summerOpen ? 'Summer Term' : pageNames[view];
  $('#active-term-label').textContent = 'UNSW · ' + termLabel(activeTerm);
  setMarkup($('#term-options'), Object.keys(workspace.terms).sort((a,b) => {
    const rank = id => Number(id.slice(0,4))*10 + (id.endsWith('-summer')?4:Number(id.at(-1)));
